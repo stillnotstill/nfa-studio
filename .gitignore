@@ -6,3 +6,7 @@ Creations/
 NFA Corp/
 Perspective clients/
 NFA Finacial/
+
+# Local working files
+_versions/
+.playwright-mcp/

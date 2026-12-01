@@ -925,6 +925,59 @@ section { padding: 6rem 3rem; }
   margin-left: 2px;
 }
 
+.ai-body .go{margin-top:.6rem;color:var(--accent);font-size:.82rem}
+.ai-card{text-decoration:none;color:inherit;display:block}
+
+/* ── JUMP NAV ── */
+.jumpnav{position:sticky;top:0;z-index:90;background:rgba(16,15,13,.88);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid var(--border);transition:top .4s ease}
+.jumpnav ul{list-style:none;display:flex;gap:2rem;padding:.95rem 3rem;overflow-x:auto;scrollbar-width:none;white-space:nowrap}
+.jumpnav ul::-webkit-scrollbar{display:none}
+.jumpnav a{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--text-muted);text-decoration:none;cursor:pointer;transition:color .2s;padding-bottom:.25rem;border-bottom:1px solid transparent}
+.jumpnav a:hover{color:var(--text)}
+.jumpnav a.on{color:var(--accent);border-bottom-color:var(--accent)}
+#page-home section[id]{scroll-margin-top:60px}
+@media (max-width:768px){.jumpnav ul{padding:.85rem 16px;gap:1.4rem}}
+
+/* ── WRITTEN + DIRECTED ── */
+.wd-head{display:flex;justify-content:space-between;align-items:flex-end;gap:2rem;flex-wrap:wrap}
+.wd-head .credit{color:var(--text-muted);font-size:.92rem;margin-top:.6rem}
+.wd-all{color:var(--accent);font-size:.85rem;text-decoration:none;white-space:nowrap}
+.wd-all:hover{text-decoration:underline}
+.wd-grid{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:clamp(190px,15.5vw,270px);gap:14px;margin-top:2.2rem}
+.wd-tile{position:relative;overflow:hidden;border-radius:10px;border:1px solid var(--border);background:var(--bg-card);display:block;color:var(--text);text-decoration:none}
+.wd-tile>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.wd-tile:hover>img{transform:scale(1.035)}
+.wd-tile::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(16,15,13,0) 45%,rgba(16,15,13,.88) 100%);pointer-events:none}
+.wd-meta{position:absolute;left:1.2rem;right:1.2rem;bottom:1.05rem;z-index:2}
+.wd-eyebrow{font-size:.64rem;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin-bottom:.35rem}
+.wd-meta h3{font-family:var(--serif);font-weight:400;font-size:1.55rem;line-height:1.05;letter-spacing:-.01em}
+.wd-meta p{font-size:.84rem;line-height:1.5;color:rgba(229,224,216,.82);margin-top:.35rem;text-wrap:pretty;max-width:46ch}
+.wd-big{grid-column:1/3;grid-row:1/3}
+.wd-big .wd-meta{left:1.8rem;bottom:1.6rem}
+.wd-big .wd-meta p{font-size:1.02rem;max-width:54ch}
+.wd-big .wd-credit{font-size:.74rem;color:var(--text-muted);margin-top:.6rem;letter-spacing:.02em}
+.wd-dev{grid-column:2/4;display:grid;grid-template-columns:1fr 1.6fr}
+.wd-dev img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.wd-dev:hover img{transform:scale(1.03)}
+.wd-dev>div{overflow:hidden}
+.osdl-bug,.wd-tile>img.osdl-bug{position:absolute;inset:auto;top:10px;left:10px;width:12%;max-width:52px;height:auto;z-index:2;box-shadow:0 2px 8px rgba(0,0,0,.35);transform:none!important}
+.wd-clean::after{display:none}
+.wd-clean .wd-meta{left:auto;right:12px;top:12px;bottom:auto}
+.wd-pill{display:inline-block;font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:#100f0d;background:var(--accent);padding:.32rem .6rem;border-radius:100px}
+.wd-dev .poster img{object-position:center 22%}
+@media (max-width:900px){
+  .wd-grid{grid-template-columns:1fr;grid-auto-rows:auto}
+  .wd-tile,.wd-big,.wd-dev{grid-column:auto;grid-row:auto}
+  .wd-tile::after{display:none}
+  .wd-tile>img{position:relative;inset:auto;aspect-ratio:16/9;height:auto}
+  .wd-meta,.wd-big .wd-meta{position:static;padding:.9rem 1rem 1.1rem}
+  .wd-clean .wd-meta{position:absolute;padding:0}
+  .wd-big .wd-meta p{font-size:.92rem}
+  .wd-dev{grid-template-columns:1fr 1.6fr;grid-template-rows:auto auto}
+  .wd-dev>div:not(.wd-meta){aspect-ratio:auto;height:46vw}
+  .wd-dev .wd-meta{grid-column:1/3}
+}
+
 .ai-body { padding: 1rem 1.25rem 1.25rem; }
 
 .ai-body h4 {
@@ -1571,6 +1624,17 @@ footer {
     text-align: center; padding: 1.5rem;
   }
 }
+p,li,dd,blockquote{text-wrap:pretty}
+
+/* Kushology case study card */
+.bento-kush{grid-column:1/-1;display:grid;grid-template-columns:1fr 1.15fr;color:inherit;text-decoration:none}
+.kush-body{padding:2.4rem;display:flex;flex-direction:column;justify-content:center}
+.kush-body h3{font-family:var(--serif);font-weight:400;font-size:1.65rem;line-height:1.2;margin-bottom:.85rem}
+.kush-body p{color:var(--text-muted);font-size:.88rem;line-height:1.7;margin-bottom:1.25rem;text-wrap:pretty}
+.kush-link{font-size:.8rem;letter-spacing:.04em;color:var(--accent)}
+.kush-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:.6rem;padding:1.4rem 1.4rem 1.4rem 0}
+.kush-strip img{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:6px;display:block}
+@media (max-width:900px){.bento-kush{grid-template-columns:1fr}.kush-strip{padding:0 1.4rem 1.4rem}.kush-body{padding:1.6rem 1.4rem}}
 </style>
 </head>
 <body>
@@ -1648,11 +1712,24 @@ footer {
     </div>
   </div>
 
+
+  <!-- JUMP NAV -->
+  <div class="jumpnav" id="jumpnav" role="navigation" aria-label="Sections">
+    <ul>
+      <li><a href="#ankord">Ankord Media</a></li>
+      <li><a href="#csm">Crazy Stupid Money</a></li>
+      <li><a href="#written-directed">Written + Directed</a></li>
+      <li><a href="#brand">Brand + Web3</a></li>
+      <li><a href="#ai-video">AI Video</a></li>
+      <li><a href="#photography">Photography</a></li>
+    </ul>
+  </div>
+
   <!-- ANKORD MEDIA -->
-  <section class="featured">
+  <section class="featured" id="ankord">
     <div class="featured-header reveal">
       <div>
-        <p class="section-label">Featured / 3 Year Partnership</p>
+        <p class="section-label">Featured / 4 Year Partnership</p>
         <h2 class="section-title">Ankord Media</h2>
       </div>
       <p class="featured-description">As Creative Director at Milan Kordestani's concierge creative agency, I built and ran the full content engine: YouTube, podcast, shorts across every platform, book launches, influencer campaigns, documentary production, and paid ads. End to end, from strategy and pre-production through post and delivery, while leading a global creative team.</p>
@@ -1749,6 +1826,22 @@ footer {
           </div>
         </div>
       </div>
+
+      <!-- KUSHOLOGY CASE STUDY -->
+      <a class="bento-card bento-kush reveal" href="kushology/">
+        <div class="kush-body">
+          <span class="bento-eyebrow">Kushology / Social Series</span>
+          <h3>A dispensary staff turned into a cast</h3>
+          <p>An Instagram series for a San Francisco dispensary, developed, directed and shot across two trips. Every shoot starts with about three days of research, idea boards and scheduling, built as web pages the whole team works from. The staff host eight recurring series, each with its own graphics package I designed for the edit.</p>
+          <span class="kush-link">See how it&rsquo;s made &rarr;</span>
+        </div>
+        <div class="kush-strip">
+          <img src="kushology/img/gfx-1.jpg" alt="Unfiltered with Paul title card" loading="lazy">
+          <img src="kushology/img/gfx-5.jpg" alt="Pause game outline" loading="lazy">
+          <img src="kushology/img/gfx-6.jpg" alt="Good Neighbors name card" loading="lazy">
+          <img src="kushology/img/gfx-7.jpg" alt="Bev Report drink log" loading="lazy">
+        </div>
+      </a>
 
       <!-- STAT STRIP -->
       <div class="stat-strip">
@@ -1964,8 +2057,9 @@ footer {
     </div>
   </section>
 
+
   <!-- CRAZY STUPID MONEY -->
-  <section>
+  <section id="csm">
     <div class="reveal">
       <p class="section-label">Original Series / Created, Hosted + Produced</p>
       <h2 class="section-title">Crazy Stupid Money</h2>
@@ -1980,7 +2074,7 @@ footer {
           <div class="bento-hero-content">
             <span class="bento-eyebrow">Man on the Street / Money Stories</span>
             <h3>What people actually do with money</h3>
-            <p>Street interviews about the wildest things people spend money on, from Bitcoin ordinals to a midnight run for a $2 Mars bar. On paper it's a show. Functionally it's an owned media format: money stories surface brands on their own, so a partner sits inside the content people came to watch. Behind it, a full production system: multi-cam field shoots, custom AI inserts, and native cuts for every platform.</p>
+            <p>Street interviews about the wildest things people spend money on, from Bitcoin ordinals to a midnight run for a $2 Mars bar. Brands come up on their own in money stories, which makes the show a natural home for sponsors. Shot multi-cam in the field, with AI inserts and cuts made for every platform.</p>
             <div class="card-tags" style="margin-top: 1.25rem;">
               <span class="card-tag">Original IP</span>
               <span class="card-tag">Host + Creator</span>
@@ -1997,8 +2091,48 @@ footer {
     </div>
   </section>
 
+  <!-- WRITTEN + DIRECTED -->
+  <section id="written-directed">
+    <div class="wd-head reveal">
+      <div>
+        <p class="section-label">Written + Directed</p>
+        <h2 class="section-title">Original work</h2>
+        <p class="credit">Written and directed by Joshua Peters.</p>
+      </div>
+      <a class="wd-all" href="writing/">All original work and the process &rarr;</a>
+    </div>
+    <div class="wd-grid reveal">
+      <a class="wd-tile wd-big" href="spare-change/">
+        <img src="images/sc-card.jpg" alt="Spare Change pilot, Gary pointing at himself" loading="lazy">
+        <div class="wd-meta">
+          <p class="wd-eyebrow">Pilot &middot; WGA registered</p>
+          <p>Gary Angel was a child star in the 80s. Now he lives in a tent off Hollywood Boulevard and runs small cons to keep his friends fed.</p>
+          <p class="wd-credit">Created by Joshua Peters &amp; Travis Blackwell. Written by Joshua Peters.</p>
+        </div>
+      </a>
+      <a class="wd-tile" href="ocean-state-dog-lot/">
+        <img src="images/osdl-cast.jpg" alt="Ocean State Dog Lot cast in front of the store" loading="lazy">
+        <img src="images/osdl-logo.png" alt="" class="osdl-bug">
+        <div class="wd-meta"><p class="wd-eyebrow">Series &middot; Case study</p><h3>Ocean State Dog&nbsp;Lot</h3><p>Three TV spots, a sitcom opening, the series bible and a script.</p></div>
+      </a>
+      <a class="wd-tile wd-clean" href="writing/#rigid" aria-label="Three Times as Rigid, barbershop music video">
+        <img src="images/ttar-card-16x9.jpg" alt="Three Times as Rigid, The Double Down Quartet" loading="lazy">
+        <div class="wd-meta" style="left:12px;right:auto;top:auto;bottom:12px"><span class="wd-pill">Music video &middot; Out Dec 18</span></div>
+      </a>
+      <a class="wd-tile wd-clean" href="writing/#saugy" aria-label="Saugy 2: All the Way Home, trailer, in development">
+        <img src="images/saugy2-keyart.jpg" alt="Saugy 2: All the Way Home key art" loading="lazy">
+        <div class="wd-meta"><span class="wd-pill">Trailer &middot; In development</span></div>
+      </a>
+      <a class="wd-tile wd-dev" href="writing/#development">
+        <div class="poster"><img src="images/wd/voluntary.jpg" alt="VOLUNTARY poster" loading="lazy"></div>
+        <div><img src="images/wd/open-eye-a.jpg" alt="Open Eye" loading="lazy"></div>
+        <div class="wd-meta"><p class="wd-eyebrow">In development</p><h3>VOLUNTARY &middot; Open&nbsp;Eye</h3><p>A zombie dark comedy sketch and a thriller teaser.</p></div>
+      </a>
+    </div>
+  </section>
+
   <!-- PROJECTS: WEB3 + FREELANCE -->
-  <section>
+  <section id="brand">
     <div class="reveal">
       <p class="section-label">Selected Projects</p>
       <h2 class="section-title">Web3, Brand + Freelance</h2>
@@ -2006,13 +2140,13 @@ footer {
     </div>
 
     <div class="work-grid">
-      <div class="work-card reveal" onclick="window.open('https://nfa.studio/mantis/site/','_blank')" style="cursor:pointer;">
+      <div class="work-card reveal" onclick="window.open('https://mantismedicinals.com/','_blank')" style="cursor:pointer;">
         <div class="work-visual" style="position:relative;overflow:hidden;">
           <img src="images/mantis-product.jpg" alt="Mantis Medicinals" style="width:100%;height:100%;object-fit:cover;filter:brightness(0.7);" loading="lazy">
         </div>
         <div class="work-body">
           <h3>Mantis Medicinals</h3>
-          <p>Creative Director. I designed and produced all creative assets: logo, brand identity, packaging, website, merch, and print collateral. Shaped social, PR, and community outreach.</p>
+          <p>A small-batch CBD brand from Montville, Maine, now launching a botanical seltzer. NFA Studio handles the whole brand: identity, packaging, the website, merch and print, plus the social and PR behind the launch.</p>
           <div class="card-tags">
             <span class="card-tag">Branding</span>
             <span class="card-tag">Packaging</span>
@@ -2150,42 +2284,23 @@ footer {
   </section>
 
   <!-- AI VIDEO -->
-  <section style="background: var(--bg-elevated); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);">
+  <section id="ai-video" style="background: var(--bg-elevated); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);">
     <div class="reveal">
       <p class="section-label">AI Video + Content</p>
-      <h2 class="section-title">Same director, new crew</h2>
-      <p style="color: var(--text-muted); max-width: 480px; font-size: 0.92rem; line-height: 1.7;">AI handles the camera, the cast, and the sets. The direction is still human. Spots, campaigns, and music videos built with Midjourney, Runway, MiniMax, Fal.ai, LTX Studio, ElevenLabs, and Higgsfield.</p>
+      <h2 class="section-title">Made with AI</h2>
+      <p style="color: var(--text-muted); max-width: 480px; font-size: 0.92rem; line-height: 1.7;">Spots, campaigns and music videos, written and directed, then generated shot by shot. Built with Midjourney, Runway, MiniMax, Fal.ai, LTX Studio, ElevenLabs and Higgsfield.</p>
     </div>
 
     <div class="ai-grid">
-      <div class="ai-card reveal" onclick="openLightbox('CDNSPRz7_Zk')" style="cursor:pointer;">
+      <div class="ai-card reveal" onclick="location.href='ocean-state-dog-lot/'" style="cursor:pointer;">
         <div class="ai-visual" style="position:relative;overflow:hidden;">
-          <img src="https://img.youtube.com/vi/CDNSPRz7_Zk/maxresdefault.jpg" alt="Ocean State Dog Lot, Grand Opening spot" style="width:100%;height:100%;object-fit:cover;" loading="lazy">
-          <div class="ai-play"><svg viewBox="0 0 24 24"><polygon points="8,5 19,12 8,19"/></svg></div>
+          <img src="images/osdl-cast.jpg" alt="Ocean State Dog Lot cast in front of the store" style="width:100%;height:100%;object-fit:cover;" loading="lazy">
+          <img src="images/osdl-logo.png" alt="" class="osdl-bug">
         </div>
         <div class="ai-body">
-          <h4>Ocean State Dog Lot / Grand Opening</h4>
-          <p>Fake late-90s local TV spot for a discount store that only sells dog stuff. Original jingle, full cast, VHS finish. AI-directed end to end.</p>
-        </div>
-      </div>
-      <div class="ai-card reveal" onclick="openLightbox('IFWypUVPBYs')" style="cursor:pointer;">
-        <div class="ai-visual" style="position:relative;overflow:hidden;">
-          <img src="https://img.youtube.com/vi/IFWypUVPBYs/maxresdefault.jpg" alt="Ocean State Dog Lot, Bark to School spot" style="width:100%;height:100%;object-fit:cover;" loading="lazy">
-          <div class="ai-play"><svg viewBox="0 0 24 24"><polygon points="8,5 19,12 8,19"/></svg></div>
-        </div>
-        <div class="ai-body">
-          <h4>Ocean State Dog Lot / Bark to School</h4>
-          <p>Spot two of the campaign. Same store, new season, a security cat who sees everything and does nothing. Character continuity carried across the whole run.</p>
-        </div>
-      </div>
-      <div class="ai-card reveal" onclick="openLightbox('nKkmXmcik6M')" style="cursor:pointer;">
-        <div class="ai-visual" style="position:relative;overflow:hidden;">
-          <img src="images/osdl-spot3.jpg" alt="Ocean State Dog Lot, End of Summer Blow Out spot" style="width:100%;height:100%;object-fit:cover;" loading="lazy">
-          <div class="ai-play"><svg viewBox="0 0 24 24"><polygon points="8,5 19,12 8,19"/></svg></div>
-        </div>
-        <div class="ai-body">
-          <h4>Ocean State Dog Lot / End of Summer Blow Out</h4>
-          <p>Third spot, built on a seasonal calendar for a store that doesn't exist. Same cast, same jingle, same VHS finish, three seasons deep.</p>
+          <h4>Ocean State Dog Lot</h4>
+          <p>A parody of Ocean State Job Lot, the Rhode Island discount chain, set in 1997. The staff are dogs.</p>
+          <p class="go">Watch all four + case study &rarr;</p>
         </div>
       </div>
       <div class="ai-card reveal" onclick="openLightbox('t4m4ebYI9xU')" style="cursor:pointer;">
@@ -2223,7 +2338,7 @@ footer {
 
 
   <!-- PHOTOGRAPHY -->
-  <section>
+  <section id="photography">
     <div class="reveal">
       <p class="section-label">Photography</p>
       <h2 class="section-title">Through the lens</h2>
@@ -2313,7 +2428,7 @@ footer {
 
         <p>The work is rooted in one idea: content only matters if someone actually watches it. That means strategy before cameras roll, systems that keep content moving after the shoot wraps, and equal attention to distribution and production.</p>
 
-        <p>For the past three years, Joshua has served as <strong>Creative Director at Ankord Media</strong>, where he built and ran the entire content operation for founder Milan Kordestani. YouTube, podcast, shorts, documentary, book launches, influencer campaigns, paid ads. Multi-cam productions directed nationwide, post-production managed across editors on four continents. Every project, end to end.</p>
+        <p>For the past four years, Joshua has served as <strong>Creative Director at Ankord Media</strong>, where he built and ran the entire content operation for founder Milan Kordestani. YouTube, podcast, shorts, documentary, book launches, influencer campaigns, paid ads. Multi-cam productions directed nationwide, post-production managed across editors on four continents. Every project, end to end.</p>
 
         <p>Before that, over a decade in <strong>Web3 and crypto</strong>, producing content and building communities for <strong>GOGOcoin</strong> and <strong>Keom (formerly 0VIX)</strong>, and leading marketing for <strong>Fatties NFT</strong>. Creative Director at <strong>Mantis Medicinals</strong>, owning the full brand from identity and packaging through social and PR.</p>
 
@@ -2602,6 +2717,18 @@ window.addEventListener('scroll', () => {
 
 // Set initial page
 navigateTo('home');
+
+// jump nav: sit below the main nav when it is showing, highlight the current section
+(function(){
+  const jn=document.getElementById('jumpnav'); if(!jn) return;
+  const mainNav=document.querySelector('nav');
+  const sync=()=>{const hidden=mainNav.style.transform.indexOf('-100')>-1; jn.style.top=hidden?'0px':mainNav.offsetHeight+'px';};
+  window.addEventListener('scroll',sync,{passive:true}); sync();
+  const links=[...jn.querySelectorAll('a')];
+  const map=new Map(links.map(a=>[a.getAttribute('href').slice(1),a]));
+  const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(l=>l.classList.remove('on'));const a=map.get(e.target.id);if(a){a.classList.add('on');const ul=jn.querySelector('ul');ul.scrollTo({left:a.offsetLeft-ul.clientWidth/2+a.clientWidth/2,behavior:'smooth'});}}})},{rootMargin:'-45% 0px -50% 0px'});
+  map.forEach((a,id)=>{const el=document.getElementById(id); if(el) io.observe(el);});
+})();
 </script>
 
 <!-- Image Gallery Overlay -->

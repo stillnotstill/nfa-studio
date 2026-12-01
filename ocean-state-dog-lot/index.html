@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ocean State Dog Lot</title>
+<meta name="description" content="A late-90s Rhode Island discount store staffed entirely by dogs. Three seasonal TV spots, a sitcom open and an original jingle.">
+<meta property="og:title" content="Ocean State Dog Lot">
+<meta property="og:image" content="https://nfa.studio/images/osdl-cast.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#100f0d; --bg-elevated:#141413; --bg-card:#18181a;
+  --text:#e5e0d8; --text-muted:#807b73; --accent:#c8ff00; --red:#d7252b;
+  --border:#252420; --border-light:#2a2924;
+  --serif:'Instrument Serif',Georgia,serif; --sans:'Outfit',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);font-weight:300;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+p,li,blockquote{text-wrap:pretty}
+h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:-.02em;line-height:1.05;text-wrap:balance}
+nav{position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:1.1rem 3rem;background:rgba(16,15,13,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+.nav-logo{display:flex;align-items:center;gap:.6rem;font-weight:500;letter-spacing:.04em;font-size:.92rem}
+.logo-dot{width:8px;height:8px;border-radius:50%;background:var(--accent)}
+.nav-links{display:flex;gap:2rem;list-style:none;font-size:.82rem;color:var(--text-muted)}
+.nav-links a:hover{color:var(--text)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 3rem}
+.label{font-size:.68rem;letter-spacing:.25em;text-transform:uppercase;color:var(--accent);margin-bottom:1rem;display:flex;align-items:center;gap:1rem}
+.label::before{content:'';width:20px;height:1px;background:var(--accent)}
+
+header{padding:4.5rem 0 3rem;display:grid;grid-template-columns:1fr 150px;gap:2.5rem;align-items:end}
+header h1{font-size:clamp(3rem,7vw,5.6rem)}
+.lede{font-size:1.15rem;max-width:680px;margin-top:1.2rem}
+.credit{color:var(--text-muted);font-size:.9rem;margin-top:.9rem}
+.logo{width:150px;height:150px;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+
+.docs{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:1.4rem}
+.doc{display:inline-flex;align-items:center;gap:.6rem;padding:.7rem 1.1rem;border:1px solid var(--border-light);border-radius:100px;font-size:.85rem;transition:all .2s}
+.doc:hover{border-color:var(--accent);color:var(--accent)}
+.doc.primary{background:var(--accent);color:#100f0d;border-color:var(--accent);font-weight:500}
+.doc.primary:hover{color:#100f0d;opacity:.9}
+.doc small{opacity:.6;font-size:.75rem}
+.feature{margin-top:.5rem}
+video{display:block;width:100%;aspect-ratio:4/3;background:#000;border-radius:10px}
+.feature video{max-height:78vh;object-fit:contain}
+.vid-meta{display:flex;justify-content:space-between;gap:1.5rem;align-items:baseline;margin-top:.9rem;flex-wrap:wrap}
+.vid-meta h3{font-size:1.6rem}
+.vid-meta .len{color:var(--text-muted);font-size:.82rem;letter-spacing:.06em}
+.vid-meta p{color:var(--text-muted);font-size:.95rem;flex-basis:100%;max-width:720px}
+
+.vids{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:3rem}
+.vids .vid-meta h3{font-size:1.3rem}
+.vids .vid-meta p{font-size:.88rem}
+
+section{padding:3.75rem 0;border-top:1px solid var(--border);margin-top:3.75rem}
+section+section{margin-top:0}
+h2{font-size:clamp(2.2rem,4vw,3.2rem);margin-bottom:1.5rem}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:3rem}
+.rules{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,520px));gap:1.6rem 4rem}
+.rules li{padding-left:1.4rem;position:relative}
+.rules li::before{content:'';position:absolute;left:0;top:.7em;width:7px;height:7px;background:var(--red)}
+.cast{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.cast div{background:var(--bg-card);border:1px solid var(--border);border-radius:10px;padding:1.1rem 1.2rem}
+.cast h3{font-size:1.35rem}
+.cast .role{font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin:.15rem 0 .5rem}
+.cast p{font-size:.9rem;color:var(--text-muted)}
+.payoffs{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem}
+.payoffs h3{font-size:1.4rem;margin-bottom:.5rem}
+.payoffs p{color:var(--text-muted);font-size:.93rem}
+blockquote{font-family:var(--serif);font-style:italic;font-size:clamp(1.6rem,3vw,2.3rem);line-height:1.2;border-left:2px solid var(--red);padding-left:1.4rem}
+blockquote b{font-weight:400;color:var(--accent)}
+.theme p{color:var(--text-muted);margin-top:1.2rem;max-width:560px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-bottom:2.5rem}
+.stats div{border-top:1px solid var(--border-light);padding-top:.8rem}
+.stats b{display:block;font-family:var(--serif);font-weight:400;font-size:2.4rem;line-height:1}
+.stats span{font-size:.82rem;color:var(--text-muted)}
+.made p{color:var(--text-muted);max-width:720px;margin-bottom:1rem}
+.tools{font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-top:1.5rem}
+footer{border-top:1px solid var(--border);padding:3rem 0 4rem;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.9rem}
+footer a{color:var(--accent)}
+footer span{color:var(--text-muted)}
+
+@media (max-width:900px){
+  nav{padding:1rem 16px}.nav-links{gap:1.1rem}
+  .wrap{padding:0 16px}
+  header{grid-template-columns:1fr;padding-top:3rem}
+  .logo{width:96px;height:96px;order:-1}
+  .vids,.two,.payoffs,.rules{grid-template-columns:1fr}
+  .cast{grid-template-columns:1fr}
+  .stats{grid-template-columns:1fr 1fr}
+  section{padding:3.5rem 0;margin-top:3.5rem}
+}
+.ly{display:block}
+.stats b{color:var(--accent)}
+.how{display:grid;grid-template-columns:1fr 1fr;gap:3rem 1rem;margin-top:3.5rem}
+.how>div{border-top:1px solid var(--border-light);padding:1.4rem 3rem 0 0}
+.how .n{display:block;font-size:.68rem;letter-spacing:.25em;color:var(--accent);margin-bottom:.9rem}
+.how h3{font-size:1.6rem;margin:0 0 .8rem}
+.how p{max-width:58ch;margin-bottom:0}
+.how p+p{margin-top:1rem}
+.player{display:flex;align-items:center;gap:1rem;margin-top:1.6rem;max-width:460px}
+.player button{flex:none;width:48px;height:48px;border-radius:50%;border:0;background:var(--accent);color:#100f0d;cursor:pointer;display:grid;place-items:center}
+.player button:focus-visible{outline:2px solid var(--text);outline-offset:3px}
+.player svg{width:16px;height:16px;fill:currentColor}
+.player .pause{display:none}.player.on .play{display:none}.player.on .pause{display:block}
+.player .meta{flex:1;min-width:0}
+.player .t{display:flex;justify-content:space-between;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--text-muted);margin-bottom:.5rem}
+.player .bar{height:2px;background:var(--border-light);cursor:pointer;position:relative}
+.player .fill{position:absolute;inset:0 auto 0 0;width:0;background:var(--accent)}
+@media (max-width:760px){.how{grid-template-columns:1fr;gap:2.5rem}.how>div{padding-right:0}blockquote{font-size:clamp(1.15rem,5vw,1.6rem);padding-left:1rem}}
+.made .tools{margin-top:3rem}
+</style>
+</head>
+<body>
+<nav>
+  <a class="nav-logo" href="../"><span class="logo-dot"></span>NFA STUDIO</a>
+  <ul class="nav-links"><li><a href="../writing/">Written + Directed</a></li><li><a href="mailto:josh@nfa.studio">Contact</a></li></ul>
+</nav>
+
+<div class="wrap">
+  <header>
+    <div>
+      <p class="label">Original Series / Case Study</p>
+      <h1>Ocean State Dog&nbsp;Lot</h1>
+      <p class="lede">A parody of Ocean State Job Lot, the Rhode Island discount chain. Same local TV ads, same jingle, same aisles of everything. The staff are dogs.</p>
+      <p class="credit">Written and directed by Joshua&nbsp;Peters.</p>
+      <div class="docs">
+        <a class="doc primary" href="files/ocean-state-dog-lot-series-bible.pdf" target="_blank" rel="noopener">Series bible <small>PDF &middot; 9 pages</small></a>
+        <a class="doc" href="files/ocean-state-dog-lot-spot-1-script.pdf" target="_blank" rel="noopener">Spot 1 script <small>PDF</small></a>
+      </div>
+    </div>
+    <img class="logo" src="../images/osdl-logo.png" alt="Ocean State Dog Lot logo">
+  </header>
+
+  <div class="feature">
+    <video controls preload="metadata" playsinline poster="media/poster-spot1.jpg"><source src="media/spot1-grand-opening.mp4" type="video/mp4"></video>
+    <div class="vid-meta"><h3>Spot 1 / Grand&nbsp;Opening</h3><span class="len">1:25</span>
+      <p>The store opens. Uncle Joshy builds a perfect pyramid of dog food cans and takes orders from a dog. The pyramid does not last.</p></div>
+  </div>
+
+  <div class="vids">
+    <div>
+      <video controls preload="metadata" playsinline poster="media/poster-spot2.jpg"><source src="media/spot2-bark-to-school.mp4" type="video/mp4"></video>
+      <div class="vid-meta"><h3>Spot 2 / Bark to&nbsp;School</h3><span class="len">1:30</span>
+        <p>Snap bracelets, Pogs with dawgs on &rsquo;em, and a gang of after-school cats. Security sees everything and does nothing.</p></div>
+    </div>
+    <div>
+      <video controls preload="metadata" playsinline poster="media/poster-spot3.jpg"><source src="media/spot3-end-of-summer.mp4" type="video/mp4"></video>
+      <div class="vid-meta"><h3>Spot 3 / End of Summah&nbsp;Sale</h3><span class="len">1:03</span>
+        <p>Glow sticks, ten for a dollah. The puppies have big plans for Labor Day.</p></div>
+    </div>
+    <div>
+      <video controls preload="metadata" playsinline poster="media/poster-titles.jpg"><source src="media/dog-lot-title-sequence.mp4" type="video/mp4"></video>
+      <div class="vid-meta"><h3>DOG LOT / Title&nbsp;Sequence</h3><span class="len">0:44</span>
+        <p>Opening credits for DOG LOT, the sitcom set in the store. A family-sitcom theme song, sung completely straight.</p></div>
+    </div>
+  </div>
+
+  <section>
+    <p class="label">The world</p>
+    <h2>World building</h2>
+    <ul class="rules">
+        <li>It&rsquo;s 1997 in Wakefield, Rhode Island. Every spot looks like local TV from that year: boxy 4:3 frame, VHS grain, prices on yellow dog bones.</li>
+        <li>Everything costs a dollar and the sale never ends. The announcer reads every deal completely straight. The slogan: &ldquo;How much will you shed today?&rdquo;</li>
+        <li>Everyone talks with a Rhode Island accent, and the signs are spelled that way: DAWG, COLLAH, SUMMAH.</li>
+        <li>The dogs talk, but their mouths never move. Uncle Joshy, the human stock boy, is the only one who lip-syncs.</li>
+        </ul>
+  </section>
+
+  <section>
+    <p class="label">The cast</p>
+    <h2>Staff</h2>
+    <div class="cast">
+      <div><h3>Saugy</h3><p class="role">Pitchman</p><p>The face of every ad. Store polo, name tag.</p></div>
+      <div><h3>Bonzo</h3><p class="role">Owner</p><p>Never seen awake. Endorses the dog beds, the night caps and the sleep aids.</p></div>
+      <div><h3>Uncle Joshy</h3><p class="role">Stock boy</p><p>Takes orders from a dog. Keeps rebuilding the can pyramid.</p></div>
+      <div><h3>Mr. Meowgi</h3><p class="role">Loss prevention</p><p>Watches the security monitor without blinking. Sees everything, does nothing.</p></div>
+      <div><h3>Shasta</h3><p class="role">Register</p><p>&ldquo;No. Absolutely not. Leave. Now.&rdquo; Keeps a spray bottle under the counter.</p></div>
+      <div><h3>Sal</h3><p class="role">Since opening day</p><p>Furious eyebrows, faded vest. Mad at the puppies constantly, and always right.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <p class="label">Plant and pay off</p>
+    <h2>Written as a&nbsp;series</h2>
+    <div class="payoffs">
+      <div><h3>Running gags</h3><p>The can pyramid always falls. Bonzo is always asleep. Mr. Meowgi always sees it happen and does nothing.</p></div>
+      <div><h3>Every ending is a tease</h3><p>The last shot of each spot sets up a future episode, like a post-credits scene.</p></div>
+      <div><h3>A season on paper</h3><p>The series bible maps out a full season past these spots, plus the cast, the rules and the theme song.</p></div>
+    </div>
+  </section>
+
+  <section class="theme">
+    <div class="two">
+      <div>
+        <p class="label">Theme song</p>
+        <h2>&ldquo;Good As The&nbsp;Day&rdquo;</h2>
+        <div class="player" id="theme-player">
+          <button type="button" aria-label="Play the theme song"><svg class="play" viewBox="0 0 16 16"><path d="M4 2.5v11l9-5.5z"/></svg><svg class="pause" viewBox="0 0 16 16"><path d="M4 2h3v12H4zM9 2h3v12H9z"/></svg></button>
+          <div class="meta"><div class="t"><span>Listen</span><span class="time">0:44</span></div><div class="bar"><div class="fill"></div></div></div>
+          <audio preload="metadata" src="media/theme-good-as-the-day.mp3"></audio>
+        </div>
+      </div>
+      <blockquote><b class="ly">I&rsquo;m as good as the day they made me</b><b class="ly">and I&rsquo;ll be good as that again,</b><span class="ly">soon as somebody looks a little longer</span><span class="ly">than the rest of them have been.</span></blockquote>
+    </div>
+  </section>
+
+  <section class="made">
+    <p class="label">Production</p>
+    <h2>The Making&nbsp;of</h2>
+    <div class="stats">
+      <div><b>4</b><span>finished pieces</span></div>
+      <div><b>159</b><span>generated shots</span></div>
+      <div><b>24</b><span>cuts of spot three</span></div>
+      <div><b>8</b><span>drafts of the theme song</span></div>
+    </div>
+    <div class="how">
+      <div>
+        <span class="n">01</span>
+        <h3>Every shot starts as a still</h3>
+        <p>Each frame was built first as a still in Gemini&rsquo;s image model, Nano Banana, working from reference sheets for every character, uniform and set. Nothing moved until the frame was approved. The approved still then became the first frame of a MiniMax H3 clip, which keeps the polos on the dogs and the cans on the end cap. Clips generated from a written prompt alone drifted: shirts vanished and the pyramid wandered into the aisle.</p>
+      </div>
+      <div>
+        <span class="n">02</span>
+        <h3>Uncle Joshy&rsquo;s mouth</h3>
+        <p>Uncle Joshy is the only character whose mouth moves, and every one of his lines is my own voice, recorded on my phone. That recording goes into H3 as reference audio, and the model animates his mouth to it. The clip keeps its own audio in the final mix, because laying the recording back over the top pulls the lips out of sync. Now and then H3 ignored the reference and invented its own dialogue, so every lip-sync shot was checked against a transcript before it made the cut.</p>
+        <p>The dogs never move their mouths. You hear them while they look at camera, the way the animals talked in <em>Homeward Bound</em>.</p>
+      </div>
+      <div>
+        <span class="n">03</span>
+        <h3>Shooting coverage</h3>
+        <p>The first episode cut together like a stack of separate clips. No action carried across a cut, and no two shots showed the same moment. The fix was to generate coverage the way a crew shoots it: one continuous moment from three angles, a wide, a floor-level shot and a reaction, intercut. A dog leaves frame right in one shot and enters frame left in the next. When the store falls apart, it happens in a single unbroken take, because continuous time is what sells chaos. That pass added eleven clips whose only job is to get from one beat to the next.</p>
+      </div>
+      <div>
+        <span class="n">04</span>
+        <h3>Voices and music</h3>
+        <p>The announcer and most of the dogs are Gemini voices, auditioned one by one like casting and pushed into a heavy Rhode Island accent.</p>
+        <p>The theme started from the lyric. Early drafts were about being old and secondhand, which is wrong for Job Lot, where everything is brand new and there were simply too many made. The song came together once it was about being perfectly good and still not chosen. ElevenLabs Music built it from there over eight drafts, and every episode sting is cut from the final track.</p>
+      </div>
+    </div>
+    <p class="tools">MiniMax H3 · Nano Banana · Gemini TTS · ElevenLabs</p>
+  </section>
+</div>
+
+<div class="wrap">
+  <footer>
+    <a href="../writing/">&larr; All original work</a>
+    <a href="mailto:josh@nfa.studio">josh@nfa.studio</a>
+  </footer>
+</div>
+<script>
+(()=>{const p=document.getElementById('theme-player');if(!p)return;const a=p.querySelector('audio'),b=p.querySelector('button'),f=p.querySelector('.fill'),t=p.querySelector('.time'),bar=p.querySelector('.bar');
+const fmt=x=>Math.floor(x/60)+':'+String(Math.floor(x%60)).padStart(2,'0');
+b.onclick=()=>a.paused?a.play():a.pause();
+a.onplay=()=>{p.classList.add('on');b.setAttribute('aria-label','Pause the theme song')};
+a.onpause=()=>{p.classList.remove('on');b.setAttribute('aria-label','Play the theme song')};
+a.ontimeupdate=()=>{if(a.duration){f.style.width=(a.currentTime/a.duration*100)+'%';t.textContent=fmt(a.duration-a.currentTime)}};
+a.onended=()=>{f.style.width='0';t.textContent=fmt(a.duration)};
+bar.onclick=e=>{if(a.duration){const r=bar.getBoundingClientRect();a.currentTime=(e.clientX-r.left)/r.width*a.duration}};
+})();
+</script>
+</body>
+</html>

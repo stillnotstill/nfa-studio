@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kushology</title>
+<meta name="description" content="An Instagram series for a San Francisco dispensary, developed, directed and shot by Joshua Peters through Ankord Media.">
+<meta property="og:title" content="Kushology">
+<meta property="og:image" content="https://nfa.studio/kushology/img/gfx-1.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#100f0d; --bg-card:#18181a;
+  --text:#e5e0d8; --text-muted:#807b73; --accent:#c8ff00;
+  --border:#252420; --border-light:#2a2924;
+  --serif:'Instrument Serif',Georgia,serif; --sans:'Outfit',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);font-weight:300;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%;height:auto}
+p,li{text-wrap:pretty}
+h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:-.02em;line-height:1.05;text-wrap:balance}
+nav{position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:1.1rem 3rem;background:rgba(16,15,13,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+.nav-logo{display:flex;align-items:center;gap:.6rem;font-weight:500;letter-spacing:.04em;font-size:.92rem}
+.logo-dot{width:8px;height:8px;border-radius:50%;background:var(--accent)}
+.nav-links{display:flex;gap:2rem;list-style:none;font-size:.82rem;color:var(--text-muted)}
+.nav-links a:hover{color:var(--text)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 3rem}
+.label{font-size:.68rem;letter-spacing:.25em;text-transform:uppercase;color:var(--accent);margin-bottom:1rem;display:flex;align-items:center;gap:1rem}
+.label::before{content:'';width:20px;height:1px;background:var(--accent)}
+
+header{padding:4.5rem 0 3rem;display:grid;grid-template-columns:1fr 210px;gap:3rem;align-items:end}
+header h1{font-size:clamp(3rem,7vw,5.6rem)}
+.lede{font-size:1.15rem;max-width:660px;margin-top:1.2rem}
+.credit{color:var(--text-muted);font-size:.9rem;margin-top:.9rem}
+.hero-frame{border-radius:14px;overflow:hidden;border:1px solid var(--border-light);transform:rotate(2deg);box-shadow:0 18px 40px rgba(0,0,0,.45)}
+.docs{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:1.6rem}
+.doc{display:inline-flex;align-items:center;gap:.6rem;padding:.7rem 1.1rem;border:1px solid var(--border-light);border-radius:100px;font-size:.85rem;transition:all .2s}
+.doc:hover{border-color:var(--accent);color:var(--accent)}
+.doc.primary{background:var(--accent);color:#100f0d;border-color:var(--accent);font-weight:500}
+.doc.primary:hover{color:#100f0d;opacity:.9}
+.gate{color:var(--text-muted);font-size:.8rem;margin-top:.8rem}
+
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+.stats div{border-top:1px solid var(--border-light);padding-top:.8rem}
+.stats b{display:block;font-family:var(--serif);font-weight:400;font-size:2.4rem;line-height:1;color:var(--accent)}
+.stats span{font-size:.82rem;color:var(--text-muted)}
+
+section{padding:3.5rem 0 0;border-top:1px solid var(--border);margin-top:3.5rem}
+h2{font-size:clamp(2.2rem,4vw,3.2rem);margin-bottom:1.5rem}
+.intro{color:var(--text-muted);max-width:680px;font-size:1.02rem}
+.intro+.intro{margin-top:1rem}
+
+.tools{display:grid;grid-template-columns:repeat(3,1fr);gap:3rem 1.5rem;margin-top:3.5rem}
+.tool figure{aspect-ratio:4/3;overflow:hidden;border-radius:10px;border:1px solid var(--border-light);background:#f3f1ec}
+.tool img{width:100%;height:100%;object-fit:cover;object-position:top left}
+.tool .n{display:block;font-size:.68rem;letter-spacing:.25em;color:var(--accent);margin:1.2rem 0 .6rem}
+.tool h3{font-size:1.5rem;margin-bottom:.6rem}
+.tool p{color:var(--text-muted);font-size:.93rem}
+
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:2.5rem}
+.cols>div{border-top:1px solid var(--border-light);padding:1.4rem 3rem 0 0}
+.cols h3{font-size:1.5rem;margin-bottom:.7rem}
+.cols p{color:var(--text-muted);max-width:58ch}
+.cols p+p{margin-top:1rem}
+
+.series{display:grid;grid-template-columns:repeat(4,1fr);gap:2.5rem 1.5rem;margin-top:3.5rem}
+.series img{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:10px;border:1px solid var(--border-light)}
+.series h3{font-size:1.3rem;margin:1rem 0 .35rem}
+.series p{color:var(--text-muted);font-size:.88rem}
+
+footer{border-top:1px solid var(--border);padding:3rem 0 4rem;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.9rem;margin-top:4rem}
+footer a{color:var(--accent)}
+
+@media (max-width:900px){
+  nav{padding:1rem 16px}.nav-links{gap:1.1rem}
+  .wrap{padding:0 16px}
+  header{grid-template-columns:1fr;padding-top:3rem}
+  .hero-frame{width:150px;order:-1;transform:rotate(2deg)}
+  .stats{grid-template-columns:1fr 1fr;row-gap:1.6rem}
+  .tools{grid-template-columns:1fr 1fr}
+  .series{grid-template-columns:1fr 1fr}
+  section{padding:2.5rem 0 0;margin-top:2.5rem}
+}
+@media (max-width:600px){
+  .tools,.cols{grid-template-columns:1fr}
+  .cols>div{padding-right:0}
+  .cols{gap:2.2rem}
+}
+</style>
+</head>
+<body>
+<nav>
+  <a class="nav-logo" href="../"><span class="logo-dot"></span>NFA STUDIO</a>
+  <ul class="nav-links"><li><a href="../#ankord">Ankord Media</a></li><li><a href="mailto:josh@nfa.studio">Contact</a></li></ul>
+</nav>
+
+<div class="wrap">
+  <header>
+    <div>
+      <p class="label">Ankord Media / Social Series</p>
+      <h1>Kushology</h1>
+      <p class="lede">A dispensary on Ocean Avenue in San Francisco, and the Instagram series I&rsquo;ve been building with its staff since October. I run it through Ankord Media, where NFA works as freelance creative director.</p>
+      <p class="credit">Development, direction, camera and graphics by Joshua&nbsp;Peters.</p>
+      <div class="docs">
+        <a class="doc primary" href="https://www.instagram.com/kushologyonocean/reels/" target="_blank" rel="noopener">Watch the series on Instagram</a>
+        <a class="doc" href="https://www.instagram.com/reel/DgQKtnwC2pV/" target="_blank" rel="noopener">Most-watched reel</a>
+        <a class="doc" href="https://www.instagram.com/reel/DgLBPmQigsf/" target="_blank" rel="noopener">Runner-up</a>
+      </div>
+      <p class="gate">Instagram asks you to log in and confirm you&rsquo;re over 21 before it plays cannabis accounts.</p>
+    </div>
+    <div class="hero-frame"><img src="img/gfx-8.jpg" alt="Sitcom-style name freeze reading Starring Paul over a Kushology budtender" width="540" height="960"></div>
+  </header>
+
+  <div class="stats">
+    <div><b>5</b><span>shoot days across two trips</span></div>
+    <div><b>30</b><span>people on camera</span></div>
+    <div><b>49</b><span>setups on the trip-two board</span></div>
+    <div><b>22</b><span>graphics built for the edit</span></div>
+  </div>
+
+  <section>
+    <p class="label">Development</p>
+    <h2>The work before the&nbsp;shoot</h2>
+    <p class="intro">Each trip took about three days of development, spread over the two weeks before I flew up. The store stays open while we shoot and nobody on camera is a performer, so every minute on site gets planned around someone&rsquo;s actual job.</p>
+    <p class="intro">I build the planning as working web pages the owner, the staff and the agency can open on their phones. These are the ones behind trip two.</p>
+
+    <div class="tools">
+      <div class="tool">
+        <figure><img src="img/tool-planner.jpg" alt="The shoot 2 planner" loading="lazy"></figure>
+        <span class="n">01</span>
+        <h3>The planner</h3>
+        <p>Starts from what worked on trip one and what the category actually posts. I went through 24 cannabis accounts and pulled hook data from more than 10,000 Reels to see which openings hold people.</p>
+      </div>
+      <div class="tool">
+        <figure><img src="img/tool-ideas.jpg" alt="The shoot 2 idea board" loading="lazy"></figure>
+        <span class="n">02</span>
+        <h3>The idea board</h3>
+        <p>48 ideas sorted into 15 formats, each with its beats, camera, timing and whatever has to be booked. Every idea is checked against what a cannabis account can post, and each carries an estimate of how many usable pieces it should yield.</p>
+      </div>
+      <div class="tool">
+        <figure><img src="img/tool-plan.jpg" alt="The two-day plan" loading="lazy"></figure>
+        <span class="n">03</span>
+        <h3>The day plan</h3>
+        <p>Clock times for every person, built around the shift change. Each staffer gets a 20 to 30 minute block of their own, so the counter is never empty and nobody stands around waiting. Half the formats happen on the sidewalk, so it carries a rain version too.</p>
+      </div>
+      <div class="tool">
+        <figure><img src="img/tool-hub.jpg" alt="The Kushology hub page" loading="lazy"></figure>
+        <span class="n">04</span>
+        <h3>The hub</h3>
+        <p>One page that links every document and shows what each person still owes the shoot. It gets updated as replies come in, so the store owner and the agency are always reading the same version.</p>
+      </div>
+      <div class="tool">
+        <figure><img src="img/tool-briefings.jpg" alt="The audio briefings page" loading="lazy"></figure>
+        <span class="n">05</span>
+        <h3>Briefings and cue cards</h3>
+        <p>Each shoot day has an eight-minute audio briefing the staff can play on the way to work. Talking points go onto printed cue cards, which took nine drafts and ended at 44 cards.</p>
+      </div>
+      <div class="tool">
+        <figure><img src="img/tool-onset.jpg" alt="The on-set phone dashboard" loading="lazy"></figure>
+        <span class="n">06</span>
+        <h3>On set</h3>
+        <p>On the day the plan runs from my phone. Every setup has its props and its opening line written out, and I tick it off between takes so I always know what&rsquo;s next and who I need.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <p class="label">Production</p>
+    <h2>Five days on Ocean&nbsp;Avenue</h2>
+    <div class="cols">
+      <div>
+        <h3>A crew of one</h3>
+        <p>Trip one was two days in October and trip two was three in November. I&rsquo;m the only crew, directing and shooting at the same time, with about 30 people coming through the frame: budtenders from both shifts, the owner, regulars and the businesses on either side of the store.</p>
+        <p>Two FX3s cover the sit-down pieces. A Pocket 3 and an iPhone run the street interviews, and a pair of Meta glasses catches the point-of-view bits.</p>
+      </div>
+      <div>
+        <h3>What the first trip changed</h3>
+        <p>After October I matched all 235 clips against the clock. I was on site for about 20 hours and rolling for 4.8 of them, because most of the day went to waiting for people to come off the counter. The footage still cut into 78 edits, and the strongest came from formats invented on the spot.</p>
+        <p>November was built on that. Everyone on camera was booked three days out to a set time, and the formats that had worked by accident became named series with their own graphics. Every one of the 49 setups on the board got shot.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <p class="label">Formats</p>
+    <h2>Eight recurring&nbsp;series</h2>
+    <p class="intro">The staff became the hosts, and every series got its own graphic so it reads as a show from the first episode. I built them in code, so names, questions and scores change per episode without reopening a design file. The first round had 57 options. The edit got 22 finished graphics, eight of them animated.</p>
+
+    <div class="series">
+      <div><img src="img/gfx-1.jpg" alt="Unfiltered with Paul title card" loading="lazy"><h3>Unfiltered with Paul</h3><p>Paul&rsquo;s street interview show. Paul calls it No Filter half the time, so there&rsquo;s an animated card that crosses one name out for the other.</p></div>
+      <div><img src="img/gfx-2.jpg" alt="SF IQ final score stamp" loading="lazy"><h3>SF IQ</h3><p>The quiz round inside Unfiltered: seven questions about San Francisco, with a score that climbs and drops on every answer.</p></div>
+      <div><img src="img/gfx-3.jpg" alt="The Kushologist date correction stamp" loading="lazy"><h3>The Kushologist</h3><p>One staffer talks to camera about neighborhood history in far too much detail. When a date slips, the correction gets stamped on screen.</p></div>
+      <div><img src="img/gfx-4.jpg" alt="20 Questions question card" loading="lazy"><h3>20 Questions</h3><p>Solo rapid-fire questions, one staffer at a time, with a counter keeping track.</p></div>
+      <div><img src="img/gfx-5.jpg" alt="Pause game outline over a staffer mid-pose" loading="lazy"><h3>Pause game</h3><p>A staffer runs past, hits a strange pose and makes a noise. The outline is on screen from the start, and you try to pause on the exact frame they fit.</p></div>
+      <div><img src="img/gfx-6.jpg" alt="Good Neighbors business name card" loading="lazy"><h3>Good Neighbors</h3><p>Visits to the other businesses on Ocean Avenue, the pet store and the coffee shop down the block.</p></div>
+      <div><img src="img/gfx-7.jpg" alt="Bev Report drink log" loading="lazy"><h3>Bev Report</h3><p>The morning security guard logs every drink of his shift like an official report, down to the milligram of caffeine.</p></div>
+      <div><img src="img/gfx-8.jpg" alt="Sitcom intro name freeze" loading="lazy"><h3>Sitcom intro</h3><p>A sitcom title sequence for the staff that freezes on each person with their name in script. I&rsquo;m cutting this one myself.</p></div>
+    </div>
+  </section>
+
+  <footer>
+    <a href="../#ankord">&larr; Back to Ankord Media</a>
+    <a href="mailto:josh@nfa.studio">josh@nfa.studio</a>
+  </footer>
+</div>
+</body>
+</html>

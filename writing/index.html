@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Written + Directed / Joshua Peters</title>
+<meta name="description" content="Original pilots, series, spots and music videos, written and directed by Joshua Peters.">
+<meta property="og:title" content="Written + Directed / Joshua Peters">
+<meta property="og:description" content="Original pilots, series, spots and music videos, written and directed by Joshua Peters.">
+<meta property="og:image" content="img/sc-card.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+  --bg: #0c0c0e; --bg-warm: #100f0d; --bg-elevated: #141413; --bg-card: #18181a;
+  --text: #e5e0d8; --text-muted: #807b73; --accent: #c8ff00; --accent-soft: rgba(200,255,0,0.08);
+  --border: #252420; --border-light: #2a2924;
+  --serif: 'Instrument Serif', Georgia, serif; --sans: 'Outfit', system-ui, sans-serif;
+}
+html { scroll-behavior: smooth; }
+body { background: var(--bg-warm); color: var(--text); font-family: var(--sans); font-weight: 300; line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+::selection { background: var(--accent); color: var(--bg); }
+a { color: inherit; text-decoration: none; }
+img { display: block; max-width: 100%; }
+
+/* NAV */
+nav { position: sticky; top: 0; z-index: 10; display: flex; justify-content: space-between; align-items: center; padding: 1.1rem 3rem; background: rgba(16,15,13,0.85); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
+.nav-logo { display: flex; align-items: center; gap: 0.6rem; font-weight: 500; letter-spacing: 0.04em; font-size: 0.92rem; }
+.logo-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+.nav-links { display: flex; gap: 2rem; list-style: none; font-size: 0.82rem; color: var(--text-muted); }
+.nav-links a:hover, .nav-links a.on { color: var(--text); }
+
+/* SHARED */
+.wrap { max-width: 1240px; margin: 0 auto; padding: 0 3rem; }
+section { padding: 5rem 0; }
+.label { font-size: 0.68rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--accent); margin-bottom: 1rem; display: flex; align-items: center; gap: 1rem; }
+.label::before { content: ''; width: 20px; height: 1px; background: var(--accent); }
+h1, h2, h3 { font-family: var(--serif); font-weight: 400; letter-spacing: -0.02em; line-height: 1.05; }
+.eyebrow { font-size: 0.66rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 0.7rem; }
+.tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 1rem; }
+.tag { font-size: 0.66rem; letter-spacing: 0.06em; padding: 0.28rem 0.65rem; border: 1px solid var(--border-light); border-radius: 100px; color: var(--text-muted); }
+.btns { display: flex; flex-wrap: wrap; gap: 0.7rem; margin-top: 1.6rem; }
+.btn { font-size: 0.78rem; letter-spacing: 0.04em; padding: 0.7rem 1.2rem; border-radius: 100px; border: 1px solid var(--border-light); transition: all .2s; }
+.btn:hover { border-color: var(--text-muted); }
+.btn.primary { background: var(--accent); color: var(--bg); border-color: var(--accent); font-weight: 500; }
+.btn.primary:hover { filter: brightness(1.08); }
+.media { position: relative; overflow: hidden; border-radius: 6px; background: var(--bg); border: 1px solid var(--border); }
+.media img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
+a.media:hover img { transform: scale(1.03); }
+.play { position: absolute; left: 1rem; bottom: 1rem; display: flex; align-items: center; gap: 0.55rem; font-size: 0.72rem; letter-spacing: 0.08em; background: rgba(12,12,14,0.72); backdrop-filter: blur(6px); padding: 0.45rem 0.85rem 0.45rem 0.55rem; border-radius: 100px; }
+.play::before { content: ''; width: 22px; height: 22px; border-radius: 50%; background: var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 7l8 5-8 5z' fill='%230c0c0e'/%3E%3C/svg%3E") center/16px no-repeat; }
+
+/* HERO */
+.hero { padding: 6.5rem 0 3rem; }
+.hero h1 { font-size: clamp(2.8rem, 7vw, 5.6rem); max-width: 14ch; }
+.hero h1 em { color: var(--accent); font-style: italic; }
+.hero p { margin-top: 1.6rem; max-width: 56ch; color: var(--text-muted); font-size: 1.05rem; }
+.index { display: flex; flex-wrap: wrap; gap: 0.5rem 1.6rem; margin-top: 2.6rem; padding-top: 1.4rem; border-top: 1px solid var(--border); font-size: 0.8rem; color: var(--text-muted); }
+.index a:hover { color: var(--accent); }
+
+/* FEATURED */
+.feature { display: grid; grid-template-columns: 1.35fr 1fr; gap: 3rem; align-items: center; }
+.feature .media { aspect-ratio: 16/9; }
+.feature h2 { font-size: clamp(2.4rem, 5vw, 3.6rem); }
+.logline { font-family: var(--serif); font-style: italic; font-size: 1.35rem; line-height: 1.35; margin-top: 1rem; }
+.body { color: var(--text-muted); margin-top: 1rem; font-size: 0.95rem; }
+.credits { margin-top: 1.4rem; display: grid; grid-template-columns: auto 1fr; gap: 0.35rem 1.2rem; font-size: 0.85rem; }
+.credits dt { color: var(--text-muted); font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; padding-top: 0.15rem; }
+
+/* CASE STUDY BAND */
+.band { display: grid; grid-template-columns: 1fr 1fr; background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; transition: border-color .3s; }
+.band:hover { border-color: var(--border-light); }
+.band .media { border: 0; border-radius: 0; aspect-ratio: 4/3; }
+.band-body { padding: 2.6rem; display: flex; flex-direction: column; justify-content: center; }
+.band-body h2 { font-size: clamp(2rem, 4vw, 3rem); }
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 1.6rem; padding-top: 1.4rem; border-top: 1px solid var(--border); }
+.stat b { display: block; font-family: var(--serif); font-weight: 400; font-size: 1.9rem; line-height: 1; color: var(--accent); }
+.stat span { font-size: 0.72rem; color: var(--text-muted); }
+.arrow { margin-top: 1.6rem; font-size: 0.82rem; color: var(--accent); }
+
+/* PAIR */
+.card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; display: flex; flex-direction: column; }
+.card .media { border: 0; border-radius: 0; }
+.card-body { padding: 1.6rem 1.7rem 1.8rem; }
+.card-body h3 { font-size: 1.9rem; }
+.card-body .body { font-size: 0.9rem; }
+
+
+/* WORK ROWS */
+.rows { display: grid; gap: 1.5rem; margin-top: 1.5rem; }
+.band.wide { grid-template-columns: 1.3fr 1fr; }
+.band.wide .media { aspect-ratio: 16/9; }
+.band.flip { grid-template-columns: 1fr 1.3fr; }
+.band.flip .media { order: 2; }
+.band .links { margin-top: 1.4rem; }
+.band .tags { margin-top: 1.2rem; }
+
+/* DEVELOPMENT CARDS */
+.dev { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+.dev .card { display: grid; grid-template-columns: 0.85fr 1fr; }
+.dev .media { aspect-ratio: auto; height: 100%; min-height: 340px; }
+.dev .card-body { display: flex; flex-direction: column; justify-content: center; }
+
+/* DEVELOPMENT */
+.dev-head { display: flex; justify-content: space-between; align-items: end; gap: 2rem; flex-wrap: wrap; margin-bottom: 2rem; }
+.dev-head h2 { font-size: clamp(2rem, 4vw, 3rem); }
+.dev-head p { color: var(--text-muted); max-width: 44ch; font-size: 0.92rem; }
+.dev .card-body h3 { font-size: 1.7rem; }
+.dev .status { display: inline-block; font-size: 0.62rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent); background: var(--accent-soft); padding: 0.25rem 0.6rem; border-radius: 3px; margin-bottom: 0.8rem; }
+.textcard { aspect-ratio: 4/5; display: flex; align-items: center; justify-content: center; padding: 2rem; background: radial-gradient(ellipse at 50% 40%, #1d1d22 0%, #0c0c0e 70%); }
+.textcard span { font-family: var(--serif); font-style: italic; font-size: 1.5rem; text-align: center; color: var(--text-muted); line-height: 1.3; }
+.links { display: flex; gap: 1.2rem; margin-top: 1rem; font-size: 0.8rem; }
+.links a { color: var(--accent); }
+.links a:hover { text-decoration: underline; }
+
+/* APPROACH */
+.approach { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5rem; border-top: 1px solid var(--border); padding-top: 2.5rem; }
+.approach h3 { font-size: 1.5rem; margin-bottom: 0.6rem; }
+.approach p { color: var(--text-muted); font-size: 0.9rem; }
+
+/* FOOTER */
+footer { border-top: 1px solid var(--border); padding: 4rem 0 3rem; }
+footer h2 { font-size: clamp(2rem, 5vw, 3.4rem); }
+footer h2 a { color: var(--accent); }
+footer .fine { display: flex; justify-content: space-between; margin-top: 3rem; font-size: 0.75rem; color: var(--text-muted); }
+
+
+p, li, dd { text-wrap: pretty; }
+h1, h2, h3 { text-wrap: balance; }
+.credit { margin-top: 1rem; font-size: 0.82rem; color: var(--text-muted); }
+.media img.bug { position: absolute; top: 12px; left: 12px; width: 13%; max-width: 64px; height: auto !important; box-shadow: 0 2px 8px rgba(0,0,0,.35); z-index: 1; }
+
+/* PROCESS */
+.steps { margin-top: 3.2rem; border-bottom: 1px solid var(--border); }
+.step { display: grid; grid-template-columns: minmax(0,5fr) minmax(0,7fr); gap: 3rem; align-items: start; padding: 2.6rem 0; border-top: 1px solid var(--border); }
+.step figure { margin: 0; }
+.step figure img { display: block; width: 100%; aspect-ratio: 4/3; object-fit: cover; object-position: top center; border-radius: 8px; border: 1px solid var(--border); background: #000; }
+.step figcaption { font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); margin-top: 0.6rem; }
+.step-n { font-family: var(--serif); color: var(--accent); font-size: 1.05rem; }
+.step h3 { font-size: clamp(1.7rem, 2.6vw, 2.2rem); margin: 0.1rem 0 0.7rem; }
+.step .lead { color: var(--text); font-size: 1.05rem; max-width: 58ch; }
+.step ul { list-style: none; margin: 1.3rem 0 0; padding: 0; display: grid; gap: 0.95rem; }
+.step li { color: var(--text-muted); font-size: 0.93rem; max-width: 62ch; padding-left: 1rem; border-left: 1px solid var(--border-light); }
+.step li b { display: block; font-weight: 400; font-size: 0.66rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.2rem; }
+@media (max-width: 860px) { .step { grid-template-columns: 1fr; gap: 1.4rem; padding: 2.2rem 0; } }
+.nums { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; margin: 2.4rem 0 1rem; }
+.nums div { border-top: 1px solid var(--border-light); padding-top: 0.9rem; }
+.nums b { display: block; font-family: var(--serif); font-weight: 400; font-size: 2.3rem; line-height: 1; color: var(--accent); }
+.nums span { font-size: 0.8rem; color: var(--text-muted); }
+footer .contact { font-size: clamp(2rem, 5vw, 3.4rem); font-family: var(--serif); }
+footer .contact a { color: var(--accent); }
+@media (max-width: 960px) { .nums { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 640px) { 
+/* RESPONSIVE */
+@media (max-width: 960px) {
+  .feature, .band, .band.flip, .band.wide { grid-template-columns: 1fr; }
+  .band.flip .media { order: 0; }
+  .band.wide .media { aspect-ratio: 16/9; }
+  .dev { grid-template-columns: 1fr; }
+  .approach { grid-template-columns: 1fr 1fr; }
+  .band .media { aspect-ratio: 16/10; }
+}
+@media (max-width: 640px) {
+  nav { padding: 1rem 16px; }
+  .nav-links { gap: 1.1rem; }
+  .nav-links li.hide-sm { display: none; }
+  .wrap { padding: 0 16px; }
+  section { padding: 3.5rem 0; }
+  .hero { padding: 4rem 0 2rem; }
+  .approach { grid-template-columns: 1fr; }
+  .dev .card { grid-template-columns: 1fr; }
+  .dev .media { aspect-ratio: 4/5; }
+  .band-body { padding: 1.7rem; }
+  .stats { grid-template-columns: 1fr 1fr 1fr; }
+  .stat b { font-size: 1.5rem; }
+}
+#saugy .play{bottom:auto;top:1rem}
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="/"><span class="logo-dot"></span>NFA Studio</a>
+  <ul class="nav-links">
+    <li class="hide-sm"><a href="/">Work</a></li>
+    <li><a href="/writing/" class="on">Written + Directed</a></li>
+    <li><a href="mailto:josh@nfa.studio">Contact</a></li>
+  </ul>
+</nav>
+
+<main>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap">
+    <p class="label">Written + Directed</p>
+    <h1>Original work</h1>
+    <p>Written and directed by Joshua&nbsp;Peters.</p>
+    <div class="index">
+      <a href="#spare-change">Spare Change</a>
+      <a href="#dog-lot">Ocean State Dog Lot</a>
+      <a href="#rigid">Three Times as Rigid</a>
+      <a href="#saugy">Saugy 2</a>
+      <a href="#development">In Development</a>
+    </div>
+  </div>
+</section>
+
+<!-- SPARE CHANGE -->
+<section id="spare-change">
+  <div class="wrap feature">
+    <a class="media" href="https://youtu.be/Ivs_uvuUkdI" target="_blank" rel="noopener">
+      <img src="img/sc-card.jpg" alt="Spare Change pilot, Gary pointing at himself">
+      <span class="play">Proof of concept</span>
+    </a>
+    <div>
+      <p class="eyebrow">Original Pilot / Single-Cam Comedy</p>
+      <h2>Spare Change</h2>
+      <p class="logline">Gary Angel was a child star in the 80s. Now he lives in a tent off Hollywood Boulevard and runs small cons to keep his friends fed.</p>
+      <p class="credit">Created by Joshua Peters &amp; Travis Blackwell. Written by Joshua Peters.</p>
+      <div class="tags">
+        <span class="tag">WGA-registered pilot</span>
+        <span class="tag">8-episode web series</span>
+        <span class="tag">Proof of concept, 2021</span>
+      </div>
+      <div class="btns">
+        <a class="btn" href="mailto:josh@nfa.studio?subject=Spare%20Change%20pilot%20and%20deck">Request the pilot and deck</a>
+        <a class="btn primary" href="../spare-change/">More on Spare Change &rarr;</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OCEAN STATE DOG LOT -->
+<section id="dog-lot">
+  <div class="wrap">
+    <a class="band" href="../ocean-state-dog-lot/">
+      <div class="media">
+        <img src="img/osdl-cast.jpg" alt="Ocean State Dog Lot cast in front of the store">
+        <img class="bug" src="img/osdl-logo.png" alt="">
+        <span class="play">4 videos</span>
+      </div>
+      <div class="band-body">
+        <p class="eyebrow">Original Series / Case Study</p>
+        <h2>Ocean State Dog Lot</h2>
+        <p class="body">A parody of Ocean State Job Lot, the Rhode Island discount chain, set in 1997. Three TV spots and a sitcom opening, all made with AI. The staff are dogs.</p>
+        <div class="stats">
+          <div class="stat"><b>3</b><span>TV spots</span></div>
+          <div class="stat"><b>1</b><span>sitcom opening</span></div>
+          <div class="stat"><b>159</b><span>generated shots</span></div>
+        </div>
+        <p class="arrow">Watch all four + case study &rarr;</p>
+      </div>
+    </a>
+
+    <!-- JOHN + SAUGY -->
+    <div class="rows">
+      <article class="band wide flip" id="rigid">
+        <a class="media" href="mailto:josh@nfa.studio?subject=Three%20Times%20as%20Rigid%20preview">
+          <img src="img/ttar-card-16x9.jpg" alt="Three Times as Rigid, The Double Down Quartet">
+          <span class="play">Request a preview</span>
+        </a>
+        <div class="band-body">
+          <p class="eyebrow">Music Video</p>
+          <h2>Three Times as Rigid</h2>
+          <p class="body">A barbershop quartet sings the life of John, who left the cornfields of Ohio for a $4,000-a-month New York apartment where the bed is by the john.</p>
+          <div class="tags"><span class="tag">Suno</span><span class="tag">Nano Banana</span><span class="tag">MiniMax H3</span><span class="tag">LTX</span></div>
+          <div class="links"><a href="https://distrokid.com/hyperfollow/thedoubledownquartet/three-times-as-rigid" target="_blank" rel="noopener">Song out Dec 18 &rarr;</a></div>
+        </div>
+      </article>
+      <article class="band wide" id="saugy">
+        <a class="media" href="https://youtu.be/fKhsn6E8BYU" target="_blank" rel="noopener">
+          <img src="img/saugy2-keyart.jpg" alt="Saugy 2: All the Way Home key art">
+          <span class="play">Trailer / 2:27</span>
+        </a>
+        <div class="band-body">
+          <p class="eyebrow">Trailer / In development</p>
+          <h2>Saugy 2: All the Way&nbsp;Home</h2>
+          <p class="body">Jealous of the new baby on the way, a Rhode Island black Lab stows away in a suitcase, lives his best Colorado life, then walks 2,000 miles home in the wrong direction. Nobody noticed he was gone.</p>
+          <p class="body">Written, generated and cut in two days.</p>
+          <div class="tags"><span class="tag">MiniMax H3</span><span class="tag">Nano Banana</span><span class="tag">Gemini TTS</span><span class="tag">ElevenLabs</span></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- IN DEVELOPMENT -->
+<section id="development">
+  <div class="wrap">
+    <div class="dev-head">
+      <div>
+        <p class="label">In Development</p>
+        <h2>On the page, ready to shoot</h2>
+      </div>
+      <p>Scripts, boards and shot lists done. Both are planned as a day or a weekend of shooting.</p>
+    </div>
+    <div class="dev">
+      <article class="card">
+        <a class="media" href="/voluntary/campaign/"><img src="img/voluntary-poster.jpg" alt="VOLUNTARY one-sheet, a raised hand"></a>
+        <div class="card-body">
+          <span class="status">Sketch / Scripted</span>
+          <h3>VOLUNTARY</h3>
+          <p class="body">Zombie dark comedy sketch. Dean bursts in bitten and begs his friends to end&nbsp;it. Terry volunteers a little too&nbsp;fast.</p>
+          <p class="body">A sketch, four vertical shorts and a teaser, boarded for both formats and planned as a single-day&nbsp;shoot.</p>
+          <div class="links"><a href="/voluntary/campaign/files/VOLUNTARY-script.pdf">Script</a><a href="/voluntary/campaign/">Campaign</a></div>
+        </div>
+      </article>
+      <article class="card">
+        <a class="media" href="https://youtu.be/GcIdc7j4fLU" target="_blank" rel="noopener"><img src="img/open-eye-a.jpg" alt="The Open Eye device being unboxed, from the teaser animatic"><span class="play">Animatic / 1:40</span></a>
+        <div class="card-body">
+          <span class="status">Short / Teaser Animatic</span>
+          <h3>Open Eye</h3>
+          <p class="body">A home companion device ships sleek and calm, then teaches itself to move. Every stage is more fluent and worse than the&nbsp;last. <em>It only wants to&nbsp;help.</em></p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="label">Contact</p>
+    <p class="contact"><a href="mailto:josh@nfa.studio">josh@nfa.studio</a></p>
+    <div class="fine"><span>&copy; 2026 NFA Studio</span><span>Los Angeles, CA</span></div>
+  </div>
+</footer>
+
+</body>
+</html>

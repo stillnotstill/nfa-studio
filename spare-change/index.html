@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spare Change</title>
+<meta name="description" content="Gary Angel was a child star in the 80s. Now he lives in a tent off Hollywood Boulevard and runs small cons to keep his friends fed.">
+<meta property="og:title" content="Spare Change">
+<meta property="og:image" content="https://nfa.studio/images/sc-card.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#100f0d;--bg-card:#18181a;--text:#e5e0d8;--text-muted:#807b73;--accent:#c8ff00;--red:#d7252b;--border:#252420;--border-light:#2a2924;--serif:'Instrument Serif',Georgia,serif;--sans:'Outfit',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);font-weight:300;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+p,li{text-wrap:pretty}
+h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:-.02em;line-height:1.05;text-wrap:balance}
+nav{position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:1.1rem 3rem;background:rgba(16,15,13,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+.nav-logo{display:flex;align-items:center;gap:.6rem;font-weight:500;letter-spacing:.04em;font-size:.92rem}
+.logo-dot{width:8px;height:8px;border-radius:50%;background:var(--accent)}
+.nav-links{display:flex;gap:2rem;list-style:none;font-size:.82rem;color:var(--text-muted)}
+.nav-links a:hover{color:var(--text)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 3rem}
+.label{font-size:.68rem;letter-spacing:.25em;text-transform:uppercase;color:var(--accent);margin-bottom:1rem;display:flex;align-items:center;gap:1rem}
+.label::before{content:'';width:20px;height:1px;background:var(--accent)}
+
+.hero{position:relative;height:min(78vh,760px);min-height:520px;overflow:hidden;border-bottom:1px solid var(--border)}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 30%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(16,15,13,0) 40%,rgba(16,15,13,.92) 100%)}
+.hero .in{position:absolute;left:0;right:0;bottom:3rem;z-index:2}
+.eyebrow{font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);margin-bottom:.8rem}
+.logline{font-family:var(--serif);font-style:italic;font-size:clamp(1.4rem,2.6vw,2rem);line-height:1.3;max-width:40ch}
+.credit{color:var(--text-muted);font-size:.9rem;margin-top:1rem}
+.btns{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:1.6rem}
+.btn{display:inline-flex;align-items:center;gap:.6rem;padding:.75rem 1.2rem;border:1px solid var(--border-light);border-radius:100px;font-size:.85rem;transition:all .2s;background:rgba(16,15,13,.5)}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+.btn.primary{background:var(--accent);color:#100f0d;border-color:var(--accent);font-weight:500}
+.btn.primary:hover{color:#100f0d;opacity:.9}
+.btn small{opacity:.6;font-size:.75rem}
+
+section{padding:4.5rem 0;border-top:1px solid var(--border)}
+section:first-of-type{border-top:0}
+h2{font-size:clamp(2.2rem,4vw,3.2rem);margin-bottom:1.4rem}
+.show-logo{-webkit-text-stroke:.055em currentColor;letter-spacing:.03em}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:3.5rem;align-items:start}
+.prose p{color:var(--text-muted);font-size:1.05rem;margin-bottom:1rem;max-width:58ch}
+.prose p b{color:var(--text);font-weight:400}
+.quote{font-family:var(--serif);font-style:italic;font-size:clamp(1.5rem,2.6vw,2.1rem);line-height:1.25;border-left:2px solid var(--red);padding-left:1.4rem}
+.quote .by{display:block;font-family:var(--sans);font-style:normal;font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--text-muted);margin-top:1rem}
+
+.cast{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.cast div{background:var(--bg-card);border:1px solid var(--border);border-radius:10px;padding:1.2rem 1.3rem}
+.cast h3{font-size:1.45rem}
+.cast .role{font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin:.2rem 0 .55rem}
+.cast p{font-size:.9rem;color:var(--text-muted)}
+.cast p q{color:var(--text);font-style:italic}
+
+.poc{display:grid;grid-template-columns:1.6fr 1fr;gap:1.2rem}
+.poc .main{position:relative;border-radius:10px;overflow:hidden;border:1px solid var(--border);aspect-ratio:16/9}
+.poc .main img{width:100%;height:100%;object-fit:cover}
+.poc .side{display:grid;grid-template-rows:1fr 1fr;gap:1.2rem}
+.poc .side img{width:100%;height:100%;object-fit:cover;border-radius:10px;border:1px solid var(--border)}
+.play{position:absolute;left:1rem;bottom:1rem;display:flex;align-items:center;gap:.55rem;font-size:.75rem;letter-spacing:.08em;background:rgba(12,12,14,.75);backdrop-filter:blur(6px);padding:.45rem .9rem .45rem .55rem;border-radius:100px}
+.play::before{content:'';width:22px;height:22px;border-radius:50%;background:var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 7l8 5-8 5z' fill='%230c0c0e'/%3E%3C/svg%3E") center/16px no-repeat}
+.cap{color:var(--text-muted);font-size:.92rem;margin-top:1rem;max-width:70ch}
+
+.feature{align-items:center}
+.feature .vid{position:relative;display:block;border-radius:10px;overflow:hidden;border:1px solid var(--border);aspect-ratio:16/9}
+.feature .vid img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+.feature .vid:hover img{transform:scale(1.03)}
+.feature .note{font-size:.92rem;padding-top:1rem;border-top:1px solid var(--border);margin-top:1.4rem}
+
+.art{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;align-items:center}
+.art img{border-radius:10px;border:1px solid var(--border);width:100%}
+footer{border-top:1px solid var(--border);padding:3rem 0 4rem;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.9rem}
+footer a{color:var(--accent)}
+
+@media (max-width:900px){
+  nav{padding:1rem 16px}.nav-links{gap:1.1rem}
+  .wrap{padding:0 16px}
+  .hero{height:auto;min-height:0}
+  .hero img{position:relative;aspect-ratio:16/9;height:auto}
+  .hero::after{display:none}
+  .hero .in{position:static;padding:1.4rem 0 0}
+  .two,.poc,.art{grid-template-columns:1fr}
+  .poc .side{grid-template-rows:none;grid-template-columns:1fr 1fr}
+  .cast{grid-template-columns:1fr}
+  .feature{gap:1.6rem}
+  section{padding:3.2rem 0}
+}
+</style>
+</head>
+<body>
+<nav>
+  <a class="nav-logo" href="../"><span class="logo-dot"></span>NFA STUDIO</a>
+  <ul class="nav-links"><li><a href="../writing/">Written + Directed</a></li><li><a href="mailto:josh@nfa.studio">Contact</a></li></ul>
+</nav>
+
+<header class="hero">
+  <img src="media/hero.jpg" alt="Spare Change, Gary pointing at himself">
+  <div class="in"><div class="wrap">
+    <p class="eyebrow">Original pilot &middot; Single-cam comedy</p>
+    <p class="logline">Gary Angel was a child star in the 80s. Now he lives in a tent off Hollywood Boulevard and runs small cons to keep his friends fed.</p>
+    <p class="credit">Created by Joshua Peters &amp; Travis Blackwell. Written by Joshua Peters.</p>
+    <div class="btns">
+      <a class="btn primary" href="https://youtu.be/Ivs_uvuUkdI" target="_blank" rel="noopener">Watch the proof of concept</a>
+      <a class="btn" href="mailto:josh@nfa.studio?subject=Spare%20Change%20pilot%20and%20deck">Request the pilot and deck</a>
+    </div>
+  </div></div>
+</header>
+
+<main>
+<section>
+  <div class="wrap two">
+    <div class="prose">
+      <p class="label">The show</p>
+      <h2>Gary Angel was on&nbsp;<span class="show-logo">RALF</span></h2>
+      <p>Gary was the kid on RALF, the 80s alien sitcom. Decades later he lives in the Vermont Triangle, an encampment off Hollywood Boulevard, with a found family of neighbors who look out for each other.</p>
+      <p>In the pilot, a developer wants the land under the Vermont Triangle for a condoplex. A news clip of Gary goes viral, and the studio&rsquo;s head of casting brings him in to test for the RALF reboot, opposite the old rival who has wanted him gone since 1987.</p>
+      <p>By the end of the episode, the whole camp is cuffed to a tree together.</p>
+    </div>
+    <div>
+      <p class="quote">&ldquo;A little LA advice: never let them know how much you want it. A thirsty is the worsty.&rdquo;<span class="by">Gary, in the pilot</span></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="label">The Vermont Triangle</p>
+    <h2>The people Gary goes home&nbsp;to</h2>
+    <div class="cast">
+      <div><h3>Gary Angel</h3><p class="role">Former child star</p><p>Collects unfinished coffees and blends them like fine wine. Swears he&rsquo;s moved past RALF.</p></div>
+      <div><h3>Moment</h3><p class="role">Resident magician</p><p>Unhoused for over a decade, always dressed to impress. Can make anything you need appear, or disappear.</p></div>
+      <div><h3>Margie</h3><p class="role">Neighbor</p><p>Perpetually stressed, never without DewDee, the elderly chihuahua who handles quality control. <q>Not now Gary!</q> <q>I&rsquo;m having an anxiety attack!</q></p></div>
+      <div><h3>Deeshawna</h3><p class="role">Head of casting</p><p>Worked casting on RALF when Gary was a kid. Now runs casting for the studio, and still thinks he&rsquo;s got something.</p></div>
+      <div><h3>June</h3><p class="role">Back door at Veego&rsquo;s</p><p>Answers Gary&rsquo;s signature knock and gets flowers pushed in her face for it. Not thrilled.</p></div>
+      <div><h3>Jeffery</h3><p class="role">The rival</p><p>Gary&rsquo;s nemesis since their 1987 audition, and standing between him and the reboot.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="proof">
+  <div class="wrap">
+    <p class="label">Proof of concept</p>
+    <h2>Shot on Hollywood&nbsp;Boulevard</h2>
+    <div class="poc">
+      <a class="main" href="https://youtu.be/Ivs_uvuUkdI" target="_blank" rel="noopener"><img src="media/sc_f05.jpg" alt="Gary on Hollywood Boulevard with a red cup"><span class="play">Proof of concept</span></a>
+      <div class="side">
+        <img src="media/sc_still_jokes.jpg" alt="Gary with a sign reading $1 for dirty jokes">
+        <img src="media/sc_f13.jpg" alt="Gary in the boxes">
+      </div>
+    </div>
+    <p class="cap">A short proof of concept for the series, cast and shot in Los Angeles.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap two feature">
+    <div class="prose">
+      <p class="label">Short form inspiration</p>
+      <h2>The credit&nbsp;card</h2>
+      <p>Gary takes cards now. The reader keeps declining, so he keeps swiping.</p>
+      <p class="note">Built on set from an outline and a single joke, improvised in character.</p>
+    </div>
+    <a class="vid" href="https://www.youtube.com/watch?v=SupW395wGyc" target="_blank" rel="noopener"><img src="media/sketch-credit-card.jpg" alt="Spare Change sketch, the credit card"><span class="play">Watch the sketch</span></a>
+  </div>
+</section>
+</main>
+
+<div class="wrap">
+  <footer>
+    <a href="../writing/">&larr; All original work</a>
+    <a href="mailto:josh@nfa.studio">josh@nfa.studio</a>
+  </footer>
+</div>
+</body>
+</html>
